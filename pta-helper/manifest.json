@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "PTA 刷题助手（逐字输入 / 选择题点选）",
+  "version": "1.0.0",
+  "description": "在 PTA(拼题A) 页面把代码按字符逐个写入代码编辑器，绕过禁止粘贴；支持单选题扫描点选与可选 DeepSeek 辅助。",
+  "permissions": ["storage", "clipboardRead"],
+  "host_permissions": [
+    "https://pintia.cn/*",
+    "https://api.deepseek.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "PTA 刷题助手（点击开关面板）"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://pintia.cn/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "commands": {
+    "toggle-panel": {
+      "suggested_key": { "default": "Ctrl+Shift+Y" },
+      "description": "打开 / 关闭刷题面板"
+    }
+  }
+}
